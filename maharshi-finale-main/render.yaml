@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: maharshi-ai-api
+    runtime: docker
+    rootDir: maharshi-ai
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: MAHARSHI_PREPROCESS
+        value: mobilenet_v2
+      - key: MAHARSHI_MIN_CROP_PROBABILITY
+        value: "0.15"
+      - key: MAHARSHI_LOW_CONFIDENCE_THRESHOLD
+        value: "0.35"
